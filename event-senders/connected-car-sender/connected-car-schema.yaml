@@ -37,6 +37,11 @@ components:
           nullable: true
           description: Vehicle warning code (null when no warning is present)
           example: "HVB-TEMP"
+        severity:
+          type: string
+          nullable: true
+          description: Severity of the warning (null when no warning is present)
+          example: "high"
         latitude:
           type: number
           format: double

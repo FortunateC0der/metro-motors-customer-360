@@ -77,6 +77,7 @@ const vehicles = parse(csv, {
         odometer_km: baseOdometer + (i * 25),
         fuel_or_charge_percent: fuelOrCharge,
         warning_code: warningCode,
+        severity: isWarning ? "high" : null,
         latitude: isWarning ? -25.7479 : null,
         longitude: isWarning ? 28.2293 : null
         });
