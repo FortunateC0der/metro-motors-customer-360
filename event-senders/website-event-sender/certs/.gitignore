@@ -1,2 +1,5 @@
 server.key
 server.pkcs8.key
+.env
+.env.*
+!.env.example
