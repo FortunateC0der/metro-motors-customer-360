@@ -179,17 +179,25 @@ personas.forEach((person, index) => {
     }
   ];
 
-  eventDefinitions.forEach((definition, eventIndex) => {
-    events.push({
-      event_id: `WEB-C360-${String(index * 4 + eventIndex + 1).padStart(4, "0")}`,
-      event_timestamp: new Date(
-        startTime + (index * 4 + eventIndex) * 60 * 1000
-      ).toISOString(),
-      device_id: person.device_id,
-      session_id: person.session_id,
-      ...definition
+    // Generate events for this customer by replacing null values with empty strings to ensure all fields are present in the output.
+    eventDefinitions.forEach((definition, eventIndex) => {
+      events.push({
+          event_id: `WEB-C360-${String(index * 4 + eventIndex + 1).padStart(4, "0")}`,
+
+          event_timestamp: new Date(
+              startTime + (index * 4 + eventIndex) * 60 * 1000
+          ).toISOString(),
+
+          device_id: person.device_id,
+          session_id: person.session_id,
+
+          email: definition.email || "",
+          event_type: definition.event_type,
+          model: definition.model || "",
+          vin: definition.vin || "",
+          dealership_code: definition.dealership_code || ""
+      });
     });
-  });
 });
 
 // Shuffle delivery order to test event ordering
