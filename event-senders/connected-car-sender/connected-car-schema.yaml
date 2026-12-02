@@ -1,4 +1,3 @@
-
 openapi: 3.0.3
 info:
   title: Metro Motors Connected Car Telemetry
@@ -9,6 +8,12 @@ components:
   schemas:
     ConnectedCarTelemetry:
       type: object
+      required:
+          - event_id
+          - event_timestamp
+          - vin
+          - odometer_km
+          - fuel_or_charge_percent
       properties:
         event_id:
           type: string
