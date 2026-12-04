@@ -1,0 +1,39 @@
+﻿openapi: 3.0.1
+info:
+  title: Metro Motors Service Workshop
+  version: 1.0.0
+  description: Service workshop visit records
+
+paths: {}
+
+components:
+  schemas:
+    ServiceVisit:
+      type: object
+      properties:
+        visit_id:
+          type: string
+        dealership_code:
+          type: string
+        dms_customer_no:
+          type: string
+        vin:
+          type: string
+        visit_date:
+          type: string
+          format: date
+        mileage_km:
+          type: integer
+        work_type:
+          type: string
+        pay_type:
+          type: string
+        invoice_amount_zar:
+          type: number
+          format: double
+        contact_name:
+          type: string
+        contact_phone:
+          type: string
+        contact_email:
+          type: string
